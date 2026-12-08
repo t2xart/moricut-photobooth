@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-server/
+
+# Runtime database & uploaded frame blobs
+data/
+.test-e2e-data/
+
+# Test & QA artifacts
+test-results/
+playwright-report/
+blob-report/
+
+# Local design-taste-frontend cache & screenshots
+.taste-skill/
+shots/
+
+# Intermediate Archify verification artifacts (keep interactive .html diagrams)
+.archify/**/review-*/
+.archify/**/candidate.json
+.archify/**/*.browser-check.json
+.archify/**/*.delivery.json
+.archify/**/*.finalize*.json
+
+# Local reference media (kept locally, excluded from GitHub)
+Referensi/
+
+# Environment & logs
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+
+# OS & editor files
+.DS_Store
+Thumbs.db
