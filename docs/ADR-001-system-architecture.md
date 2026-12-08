@@ -1,7 +1,7 @@
 # ADR-001: Unified Full-Stack Architecture (React 19 + Vite + Express 5 + Socket.IO + SQLite)
 
 ## Status
-Proposed (Pending User Spec Approval)
+Accepted (Implemented in V1)
 
 ## Context
 The viral LDR photobooth flow observed in the reference video (`other-half-rosy.vercel.app`) relies on two critical capabilities:
@@ -13,7 +13,7 @@ In addition, the platform must support multiple 2026 photobooth themes (Korean F
 ## Decision
 Adopt a **Single-Repo TypeScript Full-Stack Architecture**:
 - **Frontend**: React 19 + TypeScript + Vite 6 (multi-entry: `/` editorial showcase via `design-taste-frontend` and `/booth` interactive studio SPA) + Tailwind CSS / design tokens.
-- **Backend**: Node.js (v22+) + Express 5 + Zod + Socket.IO + SQLite (`better-sqlite3` in WAL mode) + local ephemeral WebP file vault (`data/frames/`).
+- **Backend**: Node.js (v22.5+) + Express 5 + Zod + Socket.IO + SQLite (`node:sqlite` `DatabaseSync` in WAL mode) + local ephemeral WebP file vault (`data/frames/`).
 - **Client Media Engine**: Native WebGL2 fragment shaders + HTML5 2D Canvas (Floyd-Steinberg dithering, 300-DPI strip composition, Purikura sticker/doodle layer) + Web Audio API + optional `@mediapipe/tasks-vision` segmentation.
 
 ## Alternatives Considered

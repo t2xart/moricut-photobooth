@@ -47,7 +47,7 @@ Build a complete, production-grade **Multi-Theme & Long-Distance Photobooth Web 
 ## 2. Tech Stack
 - **Frontend**: React `19.x`, TypeScript `5.x` (strict mode), Vite `6.x`, Tailwind CSS `4.x` (Studio), `tasteskill 2.5.1` vanilla CSS/JS assets (Landing `/`), `lucide-react`, `qrcode` (for Thermal Receipt & Share QR), `socket.io-client`.
 - **Client Media & Graphics**: WebGL2 (custom GLSL fragment shaders for LUT/grain/flash/light-leak), HTML5 2D Canvas (Floyd-Steinberg dithering, 300-DPI strip compositor, Purikura doodle layer, `MediaRecorder` animated recap export), Web Audio API (`AudioContext` + `requestAnimationFrame` LRC parser).
-- **Backend**: Node.js `22.x`, Express `5.x`, `socket.io`, `better-sqlite3` (WAL mode, parameterized queries), `zod`, `nanoid`, `helmet`, `express-rate-limit`.
+- **Backend**: Node.js `22.5+`, Express `5.x`, `socket.io`, `node:sqlite` (`DatabaseSync` in WAL mode, parameterized queries), `zod`, `nanoid`, `helmet`, `express-rate-limit`.
 - **Testing & Quality**: Vitest + React Testing Library (unit & integration), Supertest (API security & lifecycle), Playwright (real Chromium E2E across viewports), `design-taste-frontend` (`copy-lint.mjs`, `consistency.mjs`, `layout/check.mjs`, `perf.mjs`, `gate.mjs`).
 
 ---
@@ -63,7 +63,7 @@ npm run dev
 # Production build (compiles landing + React studio into dist/ and server TS into dist-server/)
 npm run build
 
-# Start unified production server (serves dist/ + API + WebSockets on :3000)
+# Start unified production server (serves dist/ + API + WebSockets on :3001)
 npm start
 
 # Unit + API Integration Tests

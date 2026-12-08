@@ -10,6 +10,16 @@ import {
   verifyImageDataUrl,
 } from '../middleware/security.js';
 
+function verifyFrameBatch(frames: string[]): VerifiedImagePayload[] | null {
+  const verifiedFrames: VerifiedImagePayload[] = [];
+  for (const frameDataUrl of frames) {
+    const checked = verifyImageDataUrl(frameDataUrl);
+    if (!checked) return null;
+    verifiedFrames.push(checked);
+  }
+  return verifiedFrames;
+}
+
 export function createSessionRouter(db: PhotoboothDatabase, disableRateLimit = false): Router {
   const router = Router();
   const writeLimiter = createWriteLimiter(disableRateLimit);
@@ -37,14 +47,10 @@ export function createSessionRouter(db: PhotoboothDatabase, disableRateLimit = f
       return;
     }
 
-    const verifiedFrames: VerifiedImagePayload[] = [];
-    for (const frameDataUrl of parsed.data.frames) {
-      const checked = verifyImageDataUrl(frameDataUrl);
-      if (!checked) {
-        res.status(400).json({ error: 'Each pose frame must be a valid WebP, PNG, or JPEG under 2 MB.' });
-        return;
-      }
-      verifiedFrames.push(checked);
+    const verifiedFrames = verifyFrameBatch(parsed.data.frames);
+    if (!verifiedFrames) {
+      res.status(400).json({ error: 'Each pose frame must be a valid WebP, PNG, or JPEG under 2 MB.' });
+      return;
     }
 
     const session = db.createSession({
@@ -95,14 +101,10 @@ export function createSessionRouter(db: PhotoboothDatabase, disableRateLimit = f
       return;
     }
 
-    const verifiedFrames: VerifiedImagePayload[] = [];
-    for (const frameDataUrl of parsed.data.frames) {
-      const checked = verifyImageDataUrl(frameDataUrl);
-      if (!checked) {
-        res.status(400).json({ error: 'Each pose frame must be a valid WebP, PNG, or JPEG under 2 MB.' });
-        return;
-      }
-      verifiedFrames.push(checked);
+    const verifiedFrames = verifyFrameBatch(parsed.data.frames);
+    if (!verifiedFrames) {
+      res.status(400).json({ error: 'Each pose frame must be a valid WebP, PNG, or JPEG under 2 MB.' });
+      return;
     }
 
     const result = db.completeSession(code, {

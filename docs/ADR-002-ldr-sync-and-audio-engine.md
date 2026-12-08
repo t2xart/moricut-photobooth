@@ -1,7 +1,7 @@
 # ADR-002: Dual-City Synchronization & Precision Web Audio LRC Engine
 
 ## Status
-Proposed (Pending User Spec Approval)
+Accepted (Implemented in V1)
 
 ## Context
 The reference video demonstrates `"4 POSES · 1 SONG · 2 CITIES"`. Two core technical challenges arise:

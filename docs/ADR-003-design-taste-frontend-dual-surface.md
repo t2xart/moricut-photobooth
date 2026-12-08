@@ -1,7 +1,7 @@
 # ADR-003: Dual-Surface Architecture for `design-taste-frontend` Compliance + Full Interactive Studio
 
 ## Status
-Proposed (Pending User Spec Approval)
+Accepted (Implemented in V1)
 
 ## Context
 `design-taste-frontend` (`tasteskill 2.5.1`) enforces strict company/product landing page invariants (1-section-per-screen `100svh` layout, equal `.wrap` edges, dealt color palette & typography pairing via `start.mjs`, dealt hero via `layout/deal.mjs`, dealt moments via `moments.mjs`, zero generic templates, and automated browser checks via `consistency.mjs`, `layout/check.mjs`, `copy-lint.mjs`, `perf.mjs`, and `gate.mjs`).

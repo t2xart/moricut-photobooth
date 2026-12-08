@@ -17,6 +17,11 @@ blob-report/
 # Local design-taste-frontend cache & screenshots
 .taste-skill/
 shots/
+names.json
+
+# Coverage & lint caches
+coverage/
+.eslintcache
 
 # Intermediate Archify verification artifacts (keep interactive .html diagrams)
 .archify/**/review-*/

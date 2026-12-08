@@ -6,7 +6,9 @@ export default defineConfig({
   retries: 0,
   use: {
     baseURL: 'http://127.0.0.1:3100',
-    channel: 'msedge',
+    ...(process.env.PW_CHANNEL || !process.env.CI
+      ? { channel: process.env.PW_CHANNEL ?? 'msedge' }
+      : {}),
     headless: true,
     viewport: { width: 1440, height: 900 },
   },

@@ -2,8 +2,17 @@
   "name": "moricut-photobooth",
   "version": "1.0.0",
   "description": "Dual-city multi-theme 2026 web photobooth platform with WebGL2 grading, Floyd-Steinberg thermal dithering, Web Audio LRC lyrics, and Socket.IO sync.",
+  "license": "MIT",
+  "author": "Arya Chova Pratama",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "homepage": "https://github.com/t2xart/moricut-photobooth#readme",
+  "bugs": {
+    "url": "https://github.com/t2xart/moricut-photobooth/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/t2xart/moricut-photobooth.git"
@@ -20,7 +29,8 @@
     "lint": "eslint src server tests",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run build"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^0.10.22-rc.20250304",
